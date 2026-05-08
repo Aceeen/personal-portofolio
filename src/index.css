@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #1E2620;
+  --color-old-wood: #3A4234;
+  --color-muted-olive: #4A5240;
+  --color-soft-sage: #8FA08B;
+  --color-ethereal-gold: #C8B382;
+  --color-aged-parchment: #E2DDCB;
+
+  --font-playfair: "Playfair Display", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-fira: "Fira Code", monospace;
+  
+  --animate-spark: spark 0.5s ease-out forwards;
+
+  @keyframes spark {
+    0% { transform: scale(1) translateY(0); opacity: 1; }
+    100% { transform: scale(0) translateY(-20px); opacity: 0; }
+  }
+
+  @keyframes bgPan {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-abyss);
+    color: var(--color-aged-parchment);
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+    margin: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px var(--color-soft-sage);
+  }
+  .box-glow {
+    box-shadow: 0 0 20px -5px var(--color-soft-sage);
+  }
+}
